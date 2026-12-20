@@ -376,10 +376,10 @@ html, body {
 
 #filter-bar {
   position: absolute;
-  bottom: 0px;
+  bottom: 0;
   left: 0;
   right: 0;
-  padding: 0 0px;
+  padding: 8px 12px 36px;
   background: transparent;
   border: none;
   z-index: 99;
@@ -392,32 +392,25 @@ html, body {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0px;
-  width: 100%;
-  border-top: var(--border-width) solid var(--border);
-  border-left: var(--border-width) solid var(--border);
-  pointer-events: auto;
+  gap: 6px;
+  pointer-events: none;
 }
 
 .pill {
-  display: flex;
-  flex: 1 1 0;
-  min-width: fit-content;
-  justify-content: center;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 16px;
+  padding: 4px 8px;
   background: var(--surface);
   font-size: var(--font-size-base);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
   cursor: pointer;
   letter-spacing: 1%;
   border: none;
-  border-right: var(--border-width) solid var(--border);
-  border-bottom: var(--border-width) solid var(--border);
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  pointer-events: auto;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .pill:hover {
@@ -580,30 +573,6 @@ html, body {
 }
 
 @media (min-width: 901px) {
-  #map-area {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #map {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-  }
-
-  #filter-bar {
-    position: static;
-    flex-shrink: 0;
-    z-index: auto;
-    pointer-events: auto;
-    left: auto;
-    right: auto;
-  }
-
-  #typology-list {
-    border-left: none;
-  }
-
   #map-controls {
     display: contents;
   }
@@ -616,6 +585,11 @@ html, body {
     background-image: var(--item-image);
     background-size: cover;
     background-position: center;
+  }
+
+  .shelter-list-item.has-image:hover .info .name,
+  .shelter-list-item.has-image:hover .shelter-list-amenity {
+    color: #fff;
   }
 }
 
@@ -1286,16 +1260,11 @@ html, body {
 
   #typology-list {
     flex-wrap: nowrap;
-    gap: 6px;
-    border: none;
+    gap: 4px;
   }
 
   .pill {
-    flex: 0 0 auto;
-    min-width: 0;
-    border: var(--border-width) solid var(--border);
-    padding: 13px;
-    font-size: var(--font-size-small);
+    padding: 6px 8px;
   }
 
   /* Geolocation lives on the map — hide the list status strip on mobile */
@@ -1554,7 +1523,9 @@ html, body {
 }
 
 .welcome-modal-dismiss {
+  display: flex;
   flex: none;
+  justify-content: center;
   width: 100%;
   padding: 12px 16px;
   font-size: var(--font-size-base);
