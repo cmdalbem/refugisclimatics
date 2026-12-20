@@ -6,6 +6,7 @@ import type { LocationStatus } from '../types';
 import LogoTitle from './LogoTitle';
 import GeolocationStatusIcon from './GeolocationStatusIcon';
 import ShelterList from './ShelterList';
+import InfoButton from './InfoButton';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -19,6 +20,7 @@ interface Props {
   locationStatus: LocationStatus;
   locationStatusText: string;
   onLocationButtonClick: () => void;
+  onAboutClick: () => void;
 }
 
 // Must match --sheet-min / --sheet-peek / --sheet-sliver in index.css.
@@ -43,6 +45,7 @@ export default function Sidebar({
   locationStatus,
   locationStatusText,
   onLocationButtonClick,
+  onAboutClick,
 }: Props) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
@@ -118,6 +121,7 @@ export default function Sidebar({
             <p id="subtitle">{t('sidebar.subtitle')}</p>
           </div>
           <div className="logo-block-controls">
+            <InfoButton variant="on-gradient" onClick={onAboutClick} />
             <ThemeToggle variant="on-gradient" />
             <LanguageSwitcher variant="on-gradient" />
           </div>

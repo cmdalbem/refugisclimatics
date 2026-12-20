@@ -17,6 +17,9 @@
   "languageSwitcher": {
     "ariaLabel": "Selecciona el idioma"
   },
+  "infoButton": {
+    "ariaLabel": "Sobre los refugios climáticos"
+  },
   "themeToggle": {
     "toDark": "Cambiar a modo oscuro",
     "toLight": "Cambiar a modo claro"

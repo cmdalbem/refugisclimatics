@@ -17,6 +17,9 @@
   "languageSwitcher": {
     "ariaLabel": "Selecciona l'idioma"
   },
+  "infoButton": {
+    "ariaLabel": "Sobre els refugis climàtics"
+  },
   "themeToggle": {
     "toDark": "Canvia al mode fosc",
     "toLight": "Canvia al mode clar"

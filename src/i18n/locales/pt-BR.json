@@ -17,6 +17,9 @@
   "languageSwitcher": {
     "ariaLabel": "Selecionar idioma"
   },
+  "infoButton": {
+    "ariaLabel": "Sobre os refúgios climáticos"
+  },
   "themeToggle": {
     "toDark": "Ativar modo escuro",
     "toLight": "Ativar modo claro"

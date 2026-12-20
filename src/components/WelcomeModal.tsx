@@ -18,19 +18,24 @@ const TYPOLOGIES = Object.keys(TYPOLOGY_ICONS).sort((a, b) => a.localeCompare(b,
 
 interface Props {
   ready: boolean;
+  openRequest?: number;
   onOpenChange?: (open: boolean) => void;
 }
 
-export default function WelcomeModal({ ready, onOpenChange }: Props) {
+export default function WelcomeModal({ ready, openRequest = 0, onOpenChange }: Props) {
   const { t, i18n } = useTranslation();
-  const [dismissed, setDismissed] = useState(
-    () => !ALWAYS_SHOW_FOR_TESTING && localStorage.getItem(STORAGE_KEY) === '1',
-  );
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (ready && !dismissed) setOpen(true);
-  }, [ready, dismissed]);
+    if (!ready) return;
+    if (ALWAYS_SHOW_FOR_TESTING || localStorage.getItem(STORAGE_KEY) !== '1') {
+      setOpen(true);
+    }
+  }, [ready]);
+
+  useEffect(() => {
+    if (openRequest > 0) setOpen(true);
+  }, [openRequest]);
 
   useEffect(() => {
     onOpenChange?.(open);
@@ -40,11 +45,8 @@ export default function WelcomeModal({ ready, onOpenChange }: Props) {
     setOpen(nextOpen);
     if (!nextOpen && !ALWAYS_SHOW_FOR_TESTING) {
       localStorage.setItem(STORAGE_KEY, '1');
-      setDismissed(true);
     }
   };
-
-  if (!ALWAYS_SHOW_FOR_TESTING && dismissed) return null;
 
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>

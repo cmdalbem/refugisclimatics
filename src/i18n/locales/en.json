@@ -17,6 +17,9 @@
   "languageSwitcher": {
     "ariaLabel": "Select language"
   },
+  "infoButton": {
+    "ariaLabel": "About climate shelters"
+  },
   "themeToggle": {
     "toDark": "Switch to dark mode",
     "toLight": "Switch to light mode"

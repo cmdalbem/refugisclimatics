@@ -13,6 +13,7 @@ import { shelterPath, shelterSlug } from './utils/slug';
 import type { Shelter } from './types';
 import Sidebar from './components/Sidebar';
 import DetailDrawer from './components/DetailDrawer';
+import InfoButton from './components/InfoButton';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import ThemeToggle from './components/ThemeToggle';
 import WelcomeModal from './components/WelcomeModal';
@@ -32,6 +33,7 @@ function AppShell() {
   const [activeTypology, setActiveTypology] = useState('');
 
   const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [aboutRequest, setAboutRequest] = useState(0);
 
   const mapViewRef = useRef<MapViewHandle>(null);
 
@@ -107,6 +109,7 @@ function AppShell() {
           <span>{APP_TITLE}</span>
         </div>
         <div className="mobile-header-controls">
+          <InfoButton variant="mobile" onClick={() => setAboutRequest(n => n + 1)} />
           <ThemeToggle variant="mobile" />
           <LanguageSwitcher variant="mobile" />
         </div>
@@ -125,6 +128,7 @@ function AppShell() {
             locationStatus={locationStatus}
             locationStatusText={statusText}
             onLocationButtonClick={handleLocationButtonClick}
+            onAboutClick={() => setAboutRequest(n => n + 1)}
           />
 
           <DetailDrawer
@@ -154,6 +158,7 @@ function AppShell() {
 
           <WelcomeModal
             ready={!!shelters && !sheltersError}
+            openRequest={aboutRequest}
             onOpenChange={setWelcomeOpen}
           />
         </>

@@ -226,7 +226,8 @@ html, body {
   -webkit-appearance: none;
 }
 
-.theme-toggle {
+.theme-toggle,
+.info-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -240,16 +241,19 @@ html, body {
   transition: opacity 0.15s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.info-button:hover {
   opacity: 0.72;
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.info-button svg {
   width: 20px;
   height: 20px;
 }
 
-.theme-toggle--on-gradient {
+.theme-toggle--on-gradient,
+.info-button--on-gradient {
   color: rgba(255, 255, 255, 0.88);
 }
 
@@ -257,14 +261,16 @@ html, body {
   color: var(--text-strong);
 }
 
-.theme-toggle--mobile {
+.theme-toggle--mobile,
+.info-button--mobile {
   display: none;
   width: 20px;
   height: 20px;
   flex-shrink: 0;
 }
 
-.theme-toggle--mobile svg {
+.theme-toggle--mobile svg,
+.info-button--mobile svg {
   width: 20px;
   height: 20px;
 }
@@ -1272,7 +1278,8 @@ html, body {
     display: none;
   }
 
-  .theme-toggle--mobile {
+  .theme-toggle--mobile,
+  .info-button--mobile {
     display: inline-flex;
   }
 
