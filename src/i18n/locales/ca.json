@@ -33,7 +33,11 @@
     "denied": "Activa la ubicació per ordenar per distància"
   },
   "filterBar": {
-    "all": "Tots"
+    "all": "Tots",
+    "more": "Més",
+    "less": "Menys",
+    "moreAria": "Mostra {{count}} categories més",
+    "lessAria": "Mostra menys categories"
   },
   "typologyTooltip": {
     "microrefugisLabel": "Què és un microrefugi climàtic?",

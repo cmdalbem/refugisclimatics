@@ -33,7 +33,11 @@
     "denied": "Activa la ubicación para ordenar por distancia"
   },
   "filterBar": {
-    "all": "Todos"
+    "all": "Todos",
+    "more": "Más",
+    "less": "Menos",
+    "moreAria": "Mostrar {{count}} categorías más",
+    "lessAria": "Mostrar menos categorías"
   },
   "typologyTooltip": {
     "microrefugisLabel": "¿Qué es un microrefugio climático?",

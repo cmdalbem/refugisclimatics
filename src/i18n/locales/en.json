@@ -33,7 +33,11 @@
     "denied": "Enable location to sort by distance"
   },
   "filterBar": {
-    "all": "All"
+    "all": "All",
+    "more": "More",
+    "less": "Less",
+    "moreAria": "Show {{count}} more categories",
+    "lessAria": "Show fewer categories"
   },
   "typologyTooltip": {
     "microrefugisLabel": "What is a climate micro-shelter?",
